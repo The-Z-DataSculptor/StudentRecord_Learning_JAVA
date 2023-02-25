@@ -1,12 +1,11 @@
-// Student Class for individual student profiles
+import java.util.ArrayList;
+
 class Student {
-    // Private instance variables for safety
     private String name;
     private String id;
     private int age;
     private double grade;
 
-    // Constructor to set up student variables
     public Student(String name, String id, int age, double grade) {
         this.name = name;
         this.id = id;
@@ -28,8 +27,43 @@ class Student {
     }
 }
 
+class StudentManagement {
+    private static ArrayList<Student> studentList = new ArrayList<>();
+    private static int totalStudents = 0;
+
+    public static void addStudent(Student student) {
+        studentList.add(student);
+        totalStudents++;
+        System.out.println("Success: Student added successfully.");
+    }
+
+    public static Student getStudent(String id) {
+        for (Student s : studentList) {
+            if (s.getId().equalsIgnoreCase(id)) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    public static boolean updateStudent(String id, String newName, int newAge, double newGrade) {
+        Student student = getStudent(id);
+        if (student != null) {
+            student.setName(newName);
+            student.setAge(newAge);
+            student.setGrade(newGrade);
+            return true;
+        }
+        return false;
+    }
+
+    public static int getTotalStudents() {
+        return totalStudents;
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Student Record System Initialized.");
+        System.out.println("Student Management system data layer created.");
     }
 }
